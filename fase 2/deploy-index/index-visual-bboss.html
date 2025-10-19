@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>B-Boss Club - Análise de Mercado de Barbearias no Brasil</title>
+    <style>
+      :root {
+        /* B-Boss Club Color Tokens */
+        --color-white: rgba(255, 255, 255, 1);
+        --color-black: rgba(0, 0, 0, 1);
+        --bboss-black: #000000;
+        --bboss-yellow: #fac82b;
+        --bboss-card-dark: #1a1a1a;
+        --bboss-card-medium: #2a2a2a;
+        --bboss-text-white: #ffffff;
+        --bboss-text-gray: #a0a0a0;
+        --bboss-yellow-rgb: 250, 200, 43;
+        --bboss-dark-rgb: 26, 26, 26;
+
+        /* B-Boss Club Background Variants */
+        --color-bg-1: rgba(var(--bboss-dark-rgb), 0.8);
+        --color-bg-2: rgba(var(--bboss-yellow-rgb), 0.1);
+        --color-bg-3: rgba(var(--bboss-dark-rgb), 0.9);
+        --color-bg-4: var(--bboss-card-dark);
+        --color-bg-5: var(--bboss-card-medium);
+        --color-bg-6: rgba(var(--bboss-yellow-rgb), 0.15);
+        --color-bg-7: var(--bboss-card-dark);
+        --color-bg-8: rgba(var(--bboss-yellow-rgb), 0.08);
+
+        /* B-Boss Semantic Color Tokens */
+        --color-background: var(--bboss-black);
+        --color-surface: var(--bboss-card-dark);
+        --color-text: var(--bboss-text-white);
+        --color-text-secondary: var(--bboss-text-gray);
+        --color-primary: var(--bboss-yellow);
+        --color-primary-hover: #e5a525;
+        --color-primary-active: #d69520;
+        --color-secondary: var(--bboss-card-medium);
+        --color-secondary-hover: #3a3a3a;
+        --color-secondary-active: #4a4a4a;
+        --color-border: rgba(var(--bboss-yellow-rgb), 0.3);
+        --color-btn-primary-text: var(--bboss-black);
+        --color-card-border: rgba(var(--bboss-yellow-rgb), 0.2);
+        --color-card-border-inner: rgba(var(--bboss-yellow-rgb), 0.1);
+        --color-error: #ff5555;
+        --color-success: var(--bboss-yellow);
+        --color-warning: #ffa500;
+        --color-info: var(--bboss-text-gray);
+        --color-focus-ring: rgba(var(--bboss-yellow-rgb), 0.4);
+        --color-select-caret: rgba(255, 255, 255, 0.8);
+
+        /* Typography */
+        --font-family-base: "Inter", "Poppins", -apple-system,
+          BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+          Monaco, Consolas, monospace;
+        --font-size-xs: 11px;
+        --font-size-sm: 12px;
+        --font-size-base: 14px;
+        --font-size-md: 14px;
+        --font-size-lg: 16px;
+        --font-size-xl: 18px;
+        --font-size-2xl: 20px;
+        --font-size-3xl: 24px;
+        --font-size-4xl: 30px;
+        --font-weight-normal: 400;
+        --font-weight-medium: 500;
+        --font-weight-semibold: 550;
+        --font-weight-bold: 600;
+        --line-height-tight: 1.2;
+        --line-height-normal: 1.5;
+        --letter-spacing-tight: -0.01em;
+
+        /* Spacing */
+        --space-0: 0;
+        --space-1: 1px;
+        --space-2: 2px;
+        --space-4: 4px;
+        --space-6: 6px;
+        --space-8: 8px;
+        --space-10: 10px;
+        --space-12: 12px;
+        --space-16: 16px;
+        --space-20: 20px;
+        --space-24: 24px;
+        --space-32: 32px;
+
+        /* Border Radius */
+        --radius-sm: 6px;
+        --radius-base: 8px;
+        --radius-md: 10px;
+        --radius-lg: 12px;
+        --radius-full: 9999px;
+
+        /* Shadows */
+        --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04),
+          0 1px 2px rgba(0, 0, 0, 0.02);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+          0 2px 4px -1px rgba(0, 0, 0, 0.02);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+          0 4px 6px -2px rgba(0, 0, 0, 0.02);
+        --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+        /* Animation */
+        --duration-fast: 150ms;
+        --duration-normal: 250ms;
+        --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+        /* Layout */
+        --container-sm: 640px;
+        --container-md: 768px;
+        --container-lg: 1024px;
+        --container-xl: 1280px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: var(--font-family-base);
+        background: var(--color-background);
+        color: var(--color-text);
+        line-height: var(--line-height-normal);
+        overflow: hidden;
+        background-image: radial-gradient(
+            circle at 20% 50%,
+            rgba(244, 184, 46, 0.03) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(244, 184, 46, 0.03) 0%,
+            transparent 50%
+          );
+      }
+
+      .presentation-container {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .slide {
+        width: 90%;
+        max-width: 1000px;
+        height: 90vh;
+        background: var(--color-surface);
+        border-radius: var(--radius-lg);
+        padding: var(--space-32);
+        box-shadow: var(--shadow-lg);
+        display: none;
+        flex-direction: column;
+        overflow-y: auto;
+        border: 1px solid var(--color-card-border);
+      }
+
+      .slide.active {
+        display: flex;
+      }
+
+      .slide-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: var(--space-24);
+        padding-bottom: var(--space-16);
+        border-bottom: 3px solid var(--color-primary);
+        position: relative;
+      }
+
+      .slide-header::before {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: var(--color-primary);
+        box-shadow: 0 0 10px rgba(var(--bboss-yellow-rgb), 0.5);
+      }
+
+      /* Hero Section Styles */
+      .hero-header {
+        background: linear-gradient(
+          135deg,
+          var(--bboss-card-dark) 0%,
+          rgba(var(--bboss-yellow-rgb), 0.05) 100%
+        );
+        padding: var(--space-32);
+        border-radius: var(--radius-lg);
+        margin-bottom: var(--space-24);
+        border: 1px solid rgba(var(--bboss-yellow-rgb), 0.2);
+      }
+
+      .brand-logo {
+        display: flex;
+        align-items: center;
+        gap: var(--space-20);
+        margin-bottom: var(--space-32);
+        padding-bottom: var(--space-20);
+        border-bottom: 1px solid rgba(var(--bboss-yellow-rgb), 0.2);
+      }
+
+      .logo-gorilla {
+        flex-shrink: 0;
+        filter: drop-shadow(0 4px 15px rgba(var(--bboss-yellow-rgb), 0.4));
+      }
+
+      .brand-text {
+        flex: 1;
+      }
+
+      .brand-title {
+        font-size: var(--font-size-3xl);
+        font-weight: var(--font-weight-bold);
+        color: var(--bboss-yellow);
+        margin: 0 0 var(--space-4) 0;
+        letter-spacing: 1px;
+        text-shadow: 0 2px 10px rgba(var(--bboss-yellow-rgb), 0.3);
+      }
+
+      .brand-subtitle {
+        color: var(--bboss-text-gray);
+        font-size: var(--font-size-base);
+        font-weight: var(--font-weight-medium);
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .report-title-section {
+        text-align: left;
+      }
+
+      .report-main-title {
+        font-size: 2.5rem;
+        font-weight: var(--font-weight-bold);
+        color: var(--bboss-text-white);
+        margin-bottom: var(--space-12);
+        line-height: 1.2;
+      }
+
+      .report-subtitle {
+        font-size: var(--font-size-xl);
+        color: var(--bboss-text-gray);
+        margin-bottom: var(--space-20);
+        line-height: 1.4;
+      }
+
+      .report-meta {
+        display: flex;
+        gap: var(--space-20);
+        flex-wrap: wrap;
+      }
+
+      .meta-item {
+        background: var(--bboss-card-medium);
+        padding: var(--space-8) var(--space-16);
+        border-radius: var(--radius-full);
+        font-size: var(--font-size-sm);
+        color: var(--bboss-text-white);
+        border: 1px solid rgba(var(--bboss-yellow-rgb), 0.2);
+      }
+
+      .hero-content {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-24);
+      }
+
+      .executive-summary {
+        background: var(--bboss-card-dark);
+        padding: var(--space-24);
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(var(--bboss-yellow-rgb), 0.2);
+      }
+
+      .summary-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--space-16);
+      }
+
+      .summary-header h3 {
+        color: var(--bboss-yellow);
+        font-size: var(--font-size-xl);
+        font-weight: var(--font-weight-bold);
+        margin: 0;
+      }
+
+      .summary-badge {
+        background: var(--bboss-yellow);
+        color: var(--bboss-black);
+        padding: var(--space-4) var(--space-12);
+        border-radius: var(--radius-full);
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-bold);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .executive-summary p {
+        color: var(--bboss-text-white);
+        line-height: 1.6;
+        font-size: var(--font-size-base);
+        margin: 0;
+      }
+
+      .key-metrics-hero {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: var(--space-16);
+      }
+
+      .metric-hero {
+        background: var(--bboss-card-dark);
+        padding: var(--space-20);
+        border-radius: var(--radius-lg);
+        text-align: center;
+        border: 1px solid rgba(var(--bboss-yellow-rgb), 0.2);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .metric-hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--bboss-yellow),
+          rgba(var(--bboss-yellow-rgb), 0.3)
+        );
+      }
+
+      .metric-hero:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(var(--bboss-yellow-rgb), 0.2);
+        border-color: var(--bboss-yellow);
+      }
+
+      .metric-number {
+        font-size: 2.2rem;
+        font-weight: var(--font-weight-bold);
+        color: var(--bboss-yellow);
+        margin-bottom: var(--space-8);
+        text-shadow: 0 2px 10px rgba(var(--bboss-yellow-rgb), 0.3);
+      }
+
+      .metric-desc {
+        font-size: var(--font-size-sm);
+        color: var(--bboss-text-gray);
+        font-weight: var(--font-weight-medium);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* Professional Header Styles */
+      .professional-header {
+        background: var(--bboss-card-dark);
+        padding: var(--space-20);
+        border-radius: var(--radius-lg);
+        margin-bottom: var(--space-24);
+        border: 1px solid rgba(var(--bboss-yellow-rgb), 0.2);
+      }
+
+      .header-brand {
+        display: flex;
+        align-items: center;
+        gap: var(--space-16);
+      }
+
+      .mini-logo {
+        display: flex;
+        align-items: center;
+        gap: var(--space-8);
+        padding: var(--space-8) var(--space-16);
+        background: rgba(var(--bboss-yellow-rgb), 0.1);
+        border-radius: var(--radius-full);
+        border: 1px solid rgba(var(--bboss-yellow-rgb), 0.3);
+      }
+
+      .brand-mini {
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-bold);
+        color: var(--bboss-yellow);
+        letter-spacing: 0.5px;
+      }
+
+      .slide-title h2 {
+        color: var(--bboss-text-white);
+        font-size: var(--font-size-3xl);
+        font-weight: var(--font-weight-bold);
+        margin: 0 0 var(--space-4) 0;
+      }
+
+      .slide-subtitle {
+        color: var(--bboss-text-gray);
+        font-size: var(--font-size-base);
+        margin: 0;
+      }
+
+      /* Executive Insights */
+      .executive-insights {
+        flex: 1;
+      }
+
+      .insights-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: var(--space-16);
+      }
+
+      .insight-card {
+        background: var(--bboss-card-dark);
+        padding: var(--space-20);
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(var(--bboss-yellow-rgb), 0.2);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .insight-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          rgba(var(--bboss-yellow-rgb), 0.5),
+          transparent
+        );
+        transition: all 0.3s ease;
+      }
+
+      .insight-card.primary::before {
+        background: var(--bboss-yellow);
+        height: 3px;
+      }
+
+      .insight-card.opportunities {
+        border-color: var(--bboss-yellow);
+        background: linear-gradient(
+          135deg,
+          var(--bboss-card-dark),
+          rgba(var(--bboss-yellow-rgb), 0.05)
+        );
+      }
+
+      .insight-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(var(--bboss-yellow-rgb), 0.15);
+        border-color: var(--bboss-yellow);
+      }
+
+      .insight-card:hover::before {
+        height: 3px;
+        background: var(--bboss-yellow);
+      }
+
+      .insight-icon {
+        font-size: 1.5rem;
+        margin-bottom: var(--space-12);
+      }
+
+      .insight-content h4 {
+        color: var(--bboss-yellow);
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-bold);
+        margin: 0 0 var(--space-8) 0;
+      }
+
+      .insight-content p {
+        color: var(--bboss-text-white);
+        font-size: var(--font-size-sm);
+        line-height: 1.5;
+        margin: 0 0 var(--space-12) 0;
+      }
+
+      .insight-metric {
+        background: var(--bboss-yellow);
+        color: var(--bboss-black);
+        padding: var(--space-4) var(--space-12);
+        border-radius: var(--radius-full);
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-bold);
+        display: inline-block;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .insight-breakdown {
+        display: flex;
+        gap: var(--space-8);
+        flex-wrap: wrap;
+      }
+
+      .insight-breakdown span {
+        background: var(--bboss-card-medium);
+        color: var(--bboss-text-white);
+        padding: var(--space-4) var(--space-8);
+        border-radius: var(--radius-sm);
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-medium);
+      }
+
+      .opportunity-tags {
+        display: flex;
+        gap: var(--space-6);
+        flex-wrap: wrap;
+      }
+
+      .opportunity-tags span {
+        background: rgba(var(--bboss-yellow-rgb), 0.2);
+        color: var(--bboss-yellow);
+        border: 1px solid rgba(var(--bboss-yellow-rgb), 0.4);
+        padding: var(--space-2) var(--space-8);
+        border-radius: var(--radius-full);
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-medium);
+      }
+
+      .slide-icon {
+        font-size: 32px;
+        margin-right: var(--space-16);
+        color: var(--color-primary);
+        background: var(--color-primary);
+        color: var(--bboss-black);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(var(--bboss-yellow-rgb), 0.3);
+      }
+
+      .slide h1 {
+        font-size: var(--font-size-4xl);
+        font-weight: var(--font-weight-bold);
+        color: var(--color-text);
+        margin-bottom: var(--space-8);
+      }
+
+      .slide h2 {
+        font-size: var(--font-size-3xl);
+        font-weight: var(--font-weight-semibold);
+        color: var(--color-text);
+        margin-bottom: var(--space-16);
+      }
+
+      .slide h3 {
+        font-size: var(--font-size-2xl);
+        font-weight: var(--font-weight-semibold);
+        color: var(--color-primary);
+        margin-bottom: var(--space-12);
+      }
+
+      .bboss-logo {
+        margin-bottom: var(--space-12);
+      }
+
+      .logo-text {
+        background: var(--bboss-yellow);
+        color: var(--bboss-black);
+        padding: var(--space-6) var(--space-16);
+        border-radius: 25px;
+        font-weight: var(--font-weight-bold);
+        font-size: var(--font-size-lg);
+        letter-spacing: 0.5px;
+        box-shadow: 0 4px 15px rgba(var(--bboss-yellow-rgb), 0.4);
+      }
+
+      .bboss-logo-small {
+        margin-bottom: var(--space-8);
+      }
+
+      .logo-text-small {
+        background: var(--bboss-yellow);
+        color: var(--bboss-black);
+        padding: var(--space-4) var(--space-12);
+        border-radius: 20px;
+        font-weight: var(--font-weight-bold);
+        font-size: var(--font-size-sm);
+        letter-spacing: 0.3px;
+        box-shadow: 0 2px 10px rgba(var(--bboss-yellow-rgb), 0.3);
+      }
+
+      .segmentation-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-20);
+        margin: var(--space-24) 0;
+      }
+
+      .segment-card {
+        background: var(--bboss-card-dark);
+        border-radius: 16px;
+        padding: var(--space-20);
+        border: 1px solid rgba(var(--bboss-yellow-rgb), 0.3);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .segment-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(var(--bboss-yellow-rgb), 0.2);
+        border-color: var(--bboss-yellow);
+      }
+
+      .segment-header {
+        text-align: center;
+        margin-bottom: var(--space-16);
+        border-bottom: 1px solid rgba(var(--bboss-yellow-rgb), 0.2);
+        padding-bottom: var(--space-12);
+      }
+
+      .segment-header h3 {
+        color: var(--bboss-yellow);
+        font-size: var(--font-size-xl);
+        margin-bottom: var(--space-8);
+      }
+
+      .rating {
+        font-size: var(--font-size-lg);
+        color: var(--bboss-yellow);
+      }
+
+      .segment-metrics {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-8);
+      }
+
+      .metric {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: var(--space-6) 0;
+      }
+
+      .metric.highlight .value {
+        background: var(--bboss-yellow);
+        color: var(--bboss-black);
+        padding: var(--space-4) var(--space-8);
+        border-radius: 8px;
+        font-weight: var(--font-weight-bold);
+      }
+
+      .metric .label {
+        color: var(--bboss-text-gray);
+        font-size: var(--font-size-sm);
+      }
+
+      .metric .value {
+        color: var(--bboss-text-white);
+        font-weight: var(--font-weight-medium);
+      }
+
+      .franchise-ranking {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-12);
+        margin: var(--space-20) 0;
+      }
+
+      .franchise-item {
+        display: flex;
+        align-items: center;
+        background: var(--bboss-card-dark);
+        padding: var(--space-16) var(--space-20);
+        border-radius: 12px;
+        border: 1px solid rgba(var(--bboss-yellow-rgb), 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .franchise-item:hover {
+        border-color: var(--bboss-yellow);
+        box-shadow: 0 4px 15px rgba(var(--bboss-yellow-rgb), 0.2);
+      }
+
+      .franchise-item.top {
+        border-color: var(--bboss-yellow);
+        background: linear-gradient(
+          135deg,
+          var(--bboss-card-dark),
+          rgba(var(--bboss-yellow-rgb), 0.1)
+        );
+        box-shadow: 0 6px 20px rgba(var(--bboss-yellow-rgb), 0.3);
+      }
+
+      .franchise-position {
+        background: var(--bboss-yellow);
+        color: var(--bboss-black);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: var(--font-weight-bold);
+        font-size: var(--font-size-lg);
+        margin-right: var(--space-16);
+      }
+
+      .franchise-info {
+        flex: 1;
+      }
+
+      .franchise-info h3 {
+        color: var(--bboss-text-white);
+        font-size: var(--font-size-lg);
+        margin-bottom: var(--space-6);
+      }
+
+      .franchise-metrics {
+        display: flex;
+        gap: var(--space-16);
+        align-items: center;
+      }
+
+      .units {
+        color: var(--bboss-text-gray);
+        font-size: var(--font-size-sm);
+      }
+
+      .share {
+        font-weight: var(--font-weight-bold);
+        color: var(--bboss-text-white);
+      }
+
+      .share.highlight {
+        background: var(--bboss-yellow);
+        color: var(--bboss-black);
+        padding: var(--space-4) var(--space-8);
+        border-radius: 6px;
+      }
+
+      .financial-metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-12);
+        margin-top: var(--space-16);
+      }
+
+      .financial-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: var(--space-8) var(--space-12);
+        background: var(--bboss-card-medium);
+        border-radius: 8px;
+      }
+
+      .financial-item .label {
+        color: var(--bboss-text-gray);
+        font-size: var(--font-size-sm);
+      }
+
+      .financial-item .value {
+        color: var(--bboss-text-white);
+        font-weight: var(--font-weight-bold);
+      }
+
+      .financial-item .value.highlight {
+        background: var(--bboss-yellow);
+        color: var(--bboss-black);
+        padding: var(--space-4) var(--space-8);
+        border-radius: 6px;
+      }
+
+      .case-metrics {
+        display: flex;
+        gap: var(--space-16);
+        justify-content: center;
+        margin-top: var(--space-16);
+      }
+
+      .case-metric {
+        text-align: center;
+        padding: var(--space-12);
+        background: var(--bboss-card-medium);
+        border-radius: 12px;
+        min-width: 100px;
+      }
+
+      .case-metric.highlight {
+        background: linear-gradient(
+          135deg,
+          var(--bboss-yellow),
+          rgba(var(--bboss-yellow-rgb), 0.8)
+        );
+      }
+
+      .case-metric.highlight .metric-number,
+      .case-metric.highlight .metric-label {
+        color: var(--bboss-black);
+      }
+
+      .metric-number {
+        display: block;
+        font-size: var(--font-size-2xl);
+        font-weight: var(--font-weight-bold);
+        color: var(--bboss-text-white);
+        margin-bottom: var(--space-4);
+      }
+
+      .metric-label {
+        font-size: var(--font-size-sm);
+        color: var(--bboss-text-gray);
+      }
+
+      .trends-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-20);
+        margin: var(--space-24) 0;
+      }
+
+      .trend-card {
+        background: var(--bboss-card-dark);
+        padding: var(--space-20);
+        border-radius: 16px;
+        border: 1px solid rgba(var(--bboss-yellow-rgb), 0.3);
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .trend-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(var(--bboss-yellow-rgb), 0.2);
+        border-color: var(--bboss-yellow);
+      }
+
+      .trend-icon {
+        font-size: 2.5rem;
+        margin-bottom: var(--space-12);
+      }
+
+      .trend-card h3 {
+        color: var(--bboss-yellow);
+        margin-bottom: var(--space-16);
+        font-size: var(--font-size-xl);
+      }
+
+      .trend-list {
+        list-style: none;
+        text-align: left;
+      }
+
+      .trend-list li {
+        padding: var(--space-6) 0;
+        color: var(--bboss-text-white);
+        border-bottom: 1px solid rgba(var(--bboss-yellow-rgb), 0.1);
+      }
+
+      .trend-list li.highlight {
+        color: var(--bboss-yellow);
+        font-weight: var(--font-weight-bold);
+      }
+
+      .trend-list li:last-child {
+        border-bottom: none;
+      }
+
+      .bboss-final-logo {
+        text-align: center;
+        margin-bottom: var(--space-24);
+      }
+
+      .logo-circle {
+        background: var(--bboss-yellow);
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        margin: 0 auto var(--space-16) auto;
+        box-shadow: 0 8px 30px rgba(var(--bboss-yellow-rgb), 0.4);
+      }
+
+      .bboss-final-logo h2 {
+        color: var(--bboss-yellow);
+        font-size: var(--font-size-3xl);
+        margin: 0;
+      }
+
+      .contact-details {
+        margin-top: var(--space-20);
+        padding-top: var(--space-16);
+        border-top: 1px solid rgba(var(--bboss-yellow-rgb), 0.3);
+      }
+
+      .contact-details p {
+        margin-bottom: var(--space-8);
+        color: var(--bboss-text-white);
+      }
+
+      .slide-content {
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .bullet-list {
+        list-style: none;
+        margin: var(--space-16) 0;
+      }
+
+      .bullet-list li {
+        margin-bottom: var(--space-12);
+        padding-left: var(--space-20);
+        position: relative;
+        font-size: var(--font-size-lg);
+        line-height: 1.6;
+      }
+
+      .bullet-list li::before {
+        content: "✂️";
+        position: absolute;
+        left: 0;
+        top: 2px;
+      }
+
+      .chart-container {
+        text-align: center;
+        margin: var(--space-24) 0;
+        background: var(--bboss-card-dark);
+        padding: var(--space-20);
+        border-radius: 16px;
+        border: 1px solid rgba(var(--bboss-yellow-rgb), 0.3);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      }
+
+      .chart-container img {
+        max-width: 100%;
+        height: auto;
+        border-radius: var(--radius-base);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: var(--space-20) 0;
+        background: var(--bboss-card-dark);
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(var(--bboss-yellow-rgb), 0.3);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .comparison-table th,
+      .comparison-table td {
+        padding: var(--space-12) var(--space-16);
+        text-align: left;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .comparison-table th {
+        background: var(--bboss-yellow);
+        color: var(--bboss-black);
+        font-weight: var(--font-weight-semibold);
+        text-shadow: none;
+      }
+
+      .comparison-table tr:nth-child(even) {
+        background: var(--bboss-card-medium);
+      }
+
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: var(--space-16);
+        margin: var(--space-20) 0;
+      }
+
+      .metric-card {
+        background: var(--bboss-card-dark);
+        padding: var(--space-20);
+        border-radius: 16px;
+        border: 1px solid rgba(var(--bboss-yellow-rgb), 0.3);
+        text-align: center;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .metric-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(var(--bboss-yellow-rgb), 0.2);
+        border-color: var(--bboss-yellow);
+      }
+
+      .metric-value {
+        font-size: var(--font-size-3xl);
+        font-weight: var(--font-weight-bold);
+        color: var(--color-primary);
+        margin-bottom: var(--space-8);
+      }
+
+      .metric-label {
+        font-size: var(--font-size-base);
+        color: var(--color-text-secondary);
+      }
+
+      .navigation {
+        position: fixed;
+        bottom: var(--space-24);
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: var(--space-12);
+        z-index: 1000;
+      }
+
+      .nav-btn {
+        background: var(--color-primary);
+        color: var(--color-btn-primary-text);
+        border: none;
+        padding: var(--space-12) var(--space-20);
+        border-radius: var(--radius-full);
+        cursor: pointer;
+        font-size: var(--font-size-base);
+        font-weight: var(--font-weight-medium);
+        transition: all var(--duration-normal) var(--ease-standard);
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-btn:hover {
+        background: var(--color-primary-hover);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .nav-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .menu-link {
+        position: fixed;
+        top: var(--space-24);
+        left: var(--space-24);
+        background: var(--color-primary);
+        color: var(--color-btn-primary-text);
+        text-decoration: none;
+        padding: var(--space-10) var(--space-16);
+        border-radius: var(--radius-full);
+        font-weight: var(--font-weight-medium);
+        font-size: var(--font-size-sm);
+        box-shadow: var(--shadow-md);
+        transition: transform var(--duration-normal) var(--ease-standard),
+          background var(--duration-normal) var(--ease-standard);
+        z-index: 1100;
+      }
+
+      .menu-link:hover {
+        background: var(--color-primary-hover);
+        transform: translateY(-1px);
+      }
+
+      .slide-counter {
+        background: var(--color-secondary);
+        color: var(--color-text);
+        padding: var(--space-8) var(--space-16);
+        border-radius: var(--radius-full);
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-medium);
+      }
+
+      .subtitle {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-xl);
+        margin-bottom: var(--space-24);
+      }
+
+      .date {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-lg);
+        margin-bottom: var(--space-16);
+      }
+
+      .contact-info {
+        background: var(--bboss-card-dark);
+        padding: var(--space-24);
+        border-radius: 16px;
+        border: 1px solid var(--bboss-yellow);
+        text-align: center;
+        margin-top: var(--space-24);
+        box-shadow: 0 8px 25px rgba(var(--bboss-yellow-rgb), 0.2);
+      }
+
+      .highlight-box {
+        background: var(--bboss-card-dark);
+        padding: var(--space-20);
+        border-radius: 16px;
+        border-left: 4px solid var(--bboss-yellow);
+        margin: var(--space-16) 0;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        position: relative;
+      }
+
+      .highlight-box::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(
+          to bottom,
+          var(--bboss-yellow),
+          rgba(var(--bboss-yellow-rgb), 0.3)
+        );
+        border-radius: 0 16px 16px 0;
+      }
+
+      .success-case {
+        background: var(--bboss-card-dark);
+        padding: var(--space-20);
+        border-radius: 16px;
+        margin: var(--space-12) 0;
+        border: 1px solid rgba(var(--bboss-yellow-rgb), 0.3);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .region-comparison {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-20);
+        margin: var(--space-20) 0;
+      }
+
+      .region-card {
+        background: var(--bboss-card-dark);
+        padding: var(--space-20);
+        border-radius: 16px;
+        border: 1px solid rgba(var(--bboss-yellow-rgb), 0.3);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      @media (max-width: 768px) {
+        .slide {
+          width: 95%;
+          height: 95vh;
+          padding: var(--space-20);
+        }
+
+        .slide h1 {
+          font-size: var(--font-size-3xl);
+        }
+
+        .slide h2 {
+          font-size: var(--font-size-2xl);
+        }
+
+        .metrics-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .region-comparison {
+          grid-template-columns: 1fr;
+        }
+
+        .segmentation-cards {
+          grid-template-columns: 1fr;
+        }
+
+        .trends-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .case-metrics {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .financial-metrics {
+          grid-template-columns: 1fr;
+        }
+
+        .navigation {
+          bottom: var(--space-16);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="menu-link" href="../../index.html">&larr; Voltar ao menu</a>
+    <div class="presentation-container">
+      <!-- Slide 1: Capa -->
+      <div class="slide active">
+        <div class="hero-header">
+          <div class="brand-logo">
+            <div class="logo-gorilla">
+              <img
+                src="./logo-bboss-simple-small.png"
+                alt="B-Boss Logo"
+                style="width: 100%; height: 100%"
+              />
+            </div>
+            <div class="brand-text">
+              <h1 class="brand-title">B-BOSS CLUB</h1>
+              <p class="brand-subtitle">Market Research & Analytics</p>
+            </div>
+          </div>
+
+          <div class="report-title-section">
+            <h2 class="report-main-title">
+              Análise de Mercado de Barbearias no Brasil
+            </h2>
+            <p class="report-subtitle">
+              Comparativo Estratégico: Regiões Metropolitanas vs. Cidades do
+              Interior
+            </p>
+            <div class="report-meta">
+              <span class="meta-item">📅 Outubro 2025</span>
+              <span class="meta-item">📍 Brasil</span>
+              <span class="meta-item">🎯 Análise Estratégica</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-content">
+          <div class="executive-summary">
+            <div class="summary-header">
+              <h3>Resumo Executivo</h3>
+              <div class="summary-badge">Dados 2024-2025</div>
+            </div>
+            <p>
+              Estudo abrangente sobre o ecossistema de barbearias brasileiro,
+              analisando oportunidades de mercado, padrões regionais e
+              estruturas de investimento para expansão estratégica.
+            </p>
+          </div>
+
+          <div class="key-metrics-hero">
+            <div class="metric-hero">
+              <div class="metric-number">94,4%</div>
+              <div class="metric-desc">Crescimento do Setor</div>
+            </div>
+            <div class="metric-hero">
+              <div class="metric-number">524</div>
+              <div class="metric-desc">Novos CNPJs/Dia</div>
+            </div>
+            <div class="metric-hero">
+              <div class="metric-number">1M+</div>
+              <div class="metric-desc">MEIs Ativos</div>
+            </div>
+            <div class="metric-hero">
+              <div class="metric-number">R$ 28B</div>
+              <div class="metric-desc">Mercado Total</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Resumo Executivo -->
+      <div class="slide">
+        <div class="professional-header">
+          <div class="header-brand">
+            <div class="mini-logo">
+              <img
+                src="./logo-bboss-simple-small.png"
+                alt="B-Boss Logo"
+                style="width: 20%; height: 20%"
+              />
+
+              <span class="brand-mini">B-BOSS CLUB</span>
+            </div>
+            <div class="slide-title">
+              <h2>Resumo Executivo</h2>
+              <p class="slide-subtitle">Panorama Geral do Mercado</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="executive-insights">
+          <div class="insights-grid">
+            <div class="insight-card primary">
+              <div class="insight-icon">📈</div>
+              <div class="insight-content">
+                <h4>Mercado em Expansão</h4>
+                <p>
+                  Crescimento de <strong>65%</strong> nos últimos 3 anos,
+                  impulsionado pela valorização do cuidado masculino e mudança
+                  de comportamento do consumidor.
+                </p>
+                <div class="insight-metric">+65% nos últimos 3 anos</div>
+              </div>
+            </div>
+
+            <div class="insight-card">
+              <div class="insight-icon">🎯</div>
+              <div class="insight-content">
+                <h4>Segmentação Definida</h4>
+                <p>
+                  Predominância de pequenos negócios (70%), médio porte (25%) e
+                  grandes redes (5%) com características distintas de operação.
+                </p>
+                <div class="insight-breakdown">
+                  <span>70% Pequenas</span>
+                  <span>25% Médias</span>
+                  <span>5% Grandes</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="insight-card">
+              <div class="insight-icon">🗺️</div>
+              <div class="insight-content">
+                <h4>Concentração Regional</h4>
+                <p>
+                  São Paulo e Rio de Janeiro concentram <strong>40%</strong> do
+                  mercado nacional, mas interior apresenta oportunidades
+                  emergentes.
+                </p>
+                <div class="insight-metric">40% SP + RJ</div>
+              </div>
+            </div>
+
+            <div class="insight-card">
+              <div class="insight-icon">🏢</div>
+              <div class="insight-content">
+                <h4>Franquias em Alta</h4>
+                <p>
+                  Modelo de franquia representa <strong>15%</strong> do mercado
+                  com crescimento acelerado de 120% ao ano.
+                </p>
+                <div class="insight-metric">+120% ao ano</div>
+              </div>
+            </div>
+
+            <div class="insight-card">
+              <div class="insight-icon">💰</div>
+              <div class="insight-content">
+                <h4>Valorização dos Serviços</h4>
+                <p>
+                  Ticket médio cresceu <strong>35%</strong> nos últimos 2 anos,
+                  reflexo da premiumização do setor.
+                </p>
+                <div class="insight-metric">+35% ticket médio</div>
+              </div>
+            </div>
+
+            <div class="insight-card opportunities">
+              <div class="insight-icon">🚀</div>
+              <div class="insight-content">
+                <h4>Oportunidades Estratégicas</h4>
+                <p>
+                  Alto potencial em cidades do interior e modelos híbridos que
+                  combinam tradição com experiências premium.
+                </p>
+                <div class="opportunity-tags">
+                  <span>Interior</span>
+                  <span>Premium</span>
+                  <span>Inovação</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Segmentação por Porte -->
+      <div class="slide">
+        <div class="slide-header">
+          <div class="slide-icon">📏</div>
+          <div>
+            <div class="bboss-logo-small">
+              <span class="logo-text-small">B-BOSS CLUB</span>
+            </div>
+            <h2>Segmentação por Porte</h2>
+          </div>
+        </div>
+        <div class="slide-content">
+          <div class="chart-container">
+            <img
+              src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/90f0c78c3ed8dc9e963e71fd7f7d249e/fc6cb3af-7d90-4211-8bf9-9035c32de865/965698ef.png"
+              alt="Comparativo entre barbearias pequenas, médias e grandes no Brasil"
+            />
+          </div>
+
+          <div class="segmentation-cards">
+            <div class="segment-card">
+              <div class="segment-header">
+                <h3>Pequena</h3>
+                <div class="rating">⭐⭐⭐⭐☆</div>
+              </div>
+              <div class="segment-metrics">
+                <div class="metric">
+                  <span class="label">Rating:</span>
+                  <span class="value">4.0-4.5</span>
+                </div>
+                <div class="metric">
+                  <span class="label">Atendimentos/mês:</span>
+                  <span class="value">50-520</span>
+                </div>
+                <div class="metric">
+                  <span class="label">Barbeiros:</span>
+                  <span class="value">1-2</span>
+                </div>
+                <div class="metric highlight">
+                  <span class="label">Faturamento:</span>
+                  <span class="value">R$ 5k-20k</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="segment-card">
+              <div class="segment-header">
+                <h3>Média</h3>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+              </div>
+              <div class="segment-metrics">
+                <div class="metric">
+                  <span class="label">Rating:</span>
+                  <span class="value">4.3-4.7</span>
+                </div>
+                <div class="metric">
+                  <span class="label">Atendimentos/mês:</span>
+                  <span class="value">780-1.3k</span>
+                </div>
+                <div class="metric">
+                  <span class="label">Barbeiros:</span>
+                  <span class="value">3-5</span>
+                </div>
+                <div class="metric highlight">
+                  <span class="label">Faturamento:</span>
+                  <span class="value">R$ 30k-60k</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="segment-card">
+              <div class="segment-header">
+                <h3>Grande</h3>
+                <div class="rating">⭐⭐⭐⭐⭐</div>
+              </div>
+              <div class="segment-metrics">
+                <div class="metric">
+                  <span class="label">Rating:</span>
+                  <span class="value">4.5-5.0</span>
+                </div>
+                <div class="metric">
+                  <span class="label">Atendimentos/mês:</span>
+                  <span class="value">1.5k-2.5k+</span>
+                </div>
+                <div class="metric">
+                  <span class="label">Barbeiros:</span>
+                  <span class="value">5-10+</span>
+                </div>
+                <div class="metric highlight">
+                  <span class="label">Faturamento:</span>
+                  <span class="value">R$ 100k+</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Ranking de Franquias -->
+      <div class="slide">
+        <div class="slide-header">
+          <div class="slide-icon">🏆</div>
+          <div>
+            <div class="bboss-logo-small">
+              <span class="logo-text-small">B-BOSS CLUB</span>
+            </div>
+            <h2>Ranking de Franquias</h2>
+          </div>
+        </div>
+        <div class="slide-content">
+          <div class="chart-container">
+            <img
+              src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/90f0c78c3ed8dc9e963e71fd7f7d249e/f9d58cee-a241-4599-9703-9b77a5bf4124/431cbf2d.png"
+              alt="Participação de mercado das principais franquias de barbearia"
+            />
+          </div>
+
+          <div class="franchise-ranking">
+            <div class="franchise-item top">
+              <div class="franchise-position">1°</div>
+              <div class="franchise-info">
+                <h3>Barbearia VIP</h3>
+                <div class="franchise-metrics">
+                  <span class="units">48 unidades</span>
+                  <span class="share highlight">40,68%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="franchise-item">
+              <div class="franchise-position">2°</div>
+              <div class="franchise-info">
+                <h3>La Mafia Barbearia</h3>
+                <div class="franchise-metrics">
+                  <span class="units">31 unidades</span>
+                  <span class="share">26,27%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="franchise-item">
+              <div class="franchise-position">3°</div>
+              <div class="franchise-info">
+                <h3>Garagem Barba Cabelo</h3>
+                <div class="franchise-metrics">
+                  <span class="units">11 unidades</span>
+                  <span class="share">9,32%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="franchise-item">
+              <div class="franchise-position">4°</div>
+              <div class="franchise-info">
+                <h3>Barbearia do Zé</h3>
+                <div class="franchise-metrics">
+                  <span class="units">10 unidades</span>
+                  <span class="share">8,47%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="franchise-item">
+              <div class="franchise-position">5°</div>
+              <div class="franchise-info">
+                <h3>Barbearia Dom Hélio</h3>
+                <div class="franchise-metrics">
+                  <span class="units">9 unidades</span>
+                  <span class="share">7,63%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="highlight-box">
+            <h3>💼 Modelo Financeiro</h3>
+            <div class="financial-metrics">
+              <div class="financial-item">
+                <span class="label">Taxa de Franquia:</span>
+                <span class="value highlight">R$ 45k</span>
+              </div>
+              <div class="financial-item">
+                <span class="label">Royalty Mensal:</span>
+                <span class="value">6%</span>
+              </div>
+              <div class="financial-item">
+                <span class="label">Taxa de Marketing:</span>
+                <span class="value">2%</span>
+              </div>
+              <div class="financial-item">
+                <span class="label">Investimento Total:</span>
+                <span class="value highlight">R$ 180k - 250k</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Estrutura de Custos -->
+      <div class="slide">
+        <div class="slide-header">
+          <div class="slide-icon">💰</div>
+          <h2>Estrutura de Custos &amp; Remuneração</h2>
+        </div>
+        <div class="slide-content">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Item de Custo</th>
+                <th>Pequeno (%)</th>
+                <th>Médio (%)</th>
+                <th>Grande (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Folha de Pagamento</strong></td>
+                <td>35%</td>
+                <td>42%</td>
+                <td>45%</td>
+              </tr>
+              <tr>
+                <td><strong>Aluguel</strong></td>
+                <td>25%</td>
+                <td>20%</td>
+                <td>18%</td>
+              </tr>
+              <tr>
+                <td><strong>Produtos &amp; Materiais</strong></td>
+                <td>15%</td>
+                <td>18%</td>
+                <td>20%</td>
+              </tr>
+              <tr>
+                <td><strong>Marketing</strong></td>
+                <td>5%</td>
+                <td>8%</td>
+                <td>12%</td>
+              </tr>
+              <tr>
+                <td><strong>Outros Custos</strong></td>
+                <td>20%</td>
+                <td>12%</td>
+                <td>5%</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Modelos de Remuneração</h3>
+          <ul class="bullet-list">
+            <li>
+              <strong>Comissão por serviço:</strong> 40-60% do valor - Modelo
+              mais comum em pequenas barbearias
+            </li>
+            <li>
+              <strong>Salário fixo + comissão:</strong> R$ 1.800 + 20-30% -
+              Preferido em estabelecimentos médios
+            </li>
+            <li>
+              <strong>Aluguel de cadeira:</strong> R$ 800-1.500/mês - Modelo em
+              crescimento para profissionais experientes
+            </li>
+            <li>
+              <strong>Sociedade:</strong> Divisão de lucros - Comum em
+              barbearias familiares
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Slide 6: Casos de Sucesso -->
+      <div class="slide">
+        <div class="slide-header">
+          <div class="slide-icon">⭐</div>
+          <div>
+            <div class="bboss-logo-small">
+              <span class="logo-text-small">B-BOSS CLUB</span>
+            </div>
+            <h2>Casos de Sucesso</h2>
+          </div>
+        </div>
+        <div class="slide-content">
+          <div class="success-case">
+            <h3>🏆 Barbearia Tradicional SP</h3>
+            <div class="case-metrics">
+              <div class="case-metric">
+                <span class="metric-number">24</span>
+                <span class="metric-label">Barbeiros</span>
+              </div>
+              <div class="case-metric">
+                <span class="metric-number">2.210</span>
+                <span class="metric-label">Atendimentos</span>
+              </div>
+              <div class="case-metric highlight">
+                <span class="metric-number">R$ 130k</span>
+                <span class="metric-label">Faturamento</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="success-case">
+            <h3>🏆 Paulo Silva (4 meses)</h3>
+            <div class="case-metrics">
+              <div class="case-metric">
+                <span class="metric-number">7</span>
+                <span class="metric-label">Barbeiros</span>
+              </div>
+              <div class="case-metric">
+                <span class="metric-number">1.800</span>
+                <span class="metric-label">Atendimentos</span>
+              </div>
+              <div class="case-metric highlight">
+                <span class="metric-number">R$ 110k</span>
+                <span class="metric-label">Faturamento</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="success-case">
+            <h3>🏆 David Tatua pé</h3>
+            <div class="case-metrics">
+              <div class="case-metric">
+                <span class="metric-number">5</span>
+                <span class="metric-label">Barbeiros</span>
+              </div>
+              <div class="case-metric highlight">
+                <span class="metric-number">R$ 50k</span>
+                <span class="metric-label">Faturamento</span>
+              </div>
+            </div>
+          </div>
+
+          <h3>Métricas de Performance do Setor</h3>
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-value">85%</div>
+              <div class="metric-label">Taxa de Retenção</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">4.2</div>
+              <div class="metric-label">Avaliação Média</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">12x/ano</div>
+              <div class="metric-label">Frequência Média</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">25%</div>
+              <div class="metric-label">Margem Líquida</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 7: Diferenças Regionais -->
+      <div class="slide">
+        <div class="slide-header">
+          <div class="slide-icon">🗺️</div>
+          <h2>Diferenças Regionais</h2>
+        </div>
+        <div class="slide-content">
+          <div class="region-comparison">
+            <div class="region-card">
+              <h3>🏙️ Grandes Centros</h3>
+              <ul class="bullet-list">
+                <li>Ticket médio: R$ 45-80</li>
+                <li>Foco em experiência premium</li>
+                <li>Agendamento online obrigatório</li>
+                <li>Serviços complementares (spa, estética)</li>
+                <li>Concorrência acirrada</li>
+                <li>Público mais exigente</li>
+              </ul>
+            </div>
+
+            <div class="region-card">
+              <h3>🌾 Interior</h3>
+              <ul class="bullet-list">
+                <li>Ticket médio: R$ 20-35</li>
+                <li>Atendimento tradicional e pessoal</li>
+                <li>Relacionamento de longo prazo</li>
+                <li>Menos concorrência</li>
+                <li>Oportunidade de expansão</li>
+                <li>Crescimento de 45% ao ano</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>Concentração Geográfica</h3>
+          <ul class="bullet-list">
+            <li>
+              <strong>Sudeste:</strong> 55% do mercado nacional - SP e RJ
+              lideram
+            </li>
+            <li>
+              <strong>Nordeste:</strong> 20% do mercado - Forte crescimento em
+              capitais
+            </li>
+            <li>
+              <strong>Sul:</strong> 15% do mercado - Alto padrão de qualidade
+            </li>
+            <li>
+              <strong>Centro-Oeste e Norte:</strong> 10% do mercado - Maior
+              potencial de expansão
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Slide 8: Tendências 2025 -->
+      <div class="slide">
+        <div class="slide-header">
+          <div class="slide-icon">🚀</div>
+          <div>
+            <div class="bboss-logo-small">
+              <span class="logo-text-small">B-BOSS CLUB</span>
+            </div>
+            <h2>Tendências 2025</h2>
+          </div>
+        </div>
+        <div class="slide-content">
+          <div class="trends-grid">
+            <div class="trend-card">
+              <div class="trend-icon">📱</div>
+              <h3>Tecnologia</h3>
+              <ul class="trend-list">
+                <li>Agendamento online</li>
+                <li>BI e Analytics</li>
+                <li>Apps de fidelização</li>
+              </ul>
+            </div>
+
+            <div class="trend-card">
+              <div class="trend-icon">✂️</div>
+              <h3>Serviços</h3>
+              <ul class="trend-list">
+                <li>Estética masculina completa</li>
+                <li>Produtos exclusivos</li>
+                <li>Experiências premium</li>
+              </ul>
+            </div>
+
+            <div class="trend-card">
+              <div class="trend-icon">📊</div>
+              <h3>Mercado</h3>
+              <ul class="trend-list">
+                <li>Crescimento 16% ao ano</li>
+                <li class="highlight">524 novos CNPJs/dia</li>
+                <li class="highlight">US$ 580bi em 2027</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>💡 Recomendações Estratégicas</h3>
+          <div class="highlight-box">
+            <h4>Para Pequenos Negócios:</h4>
+            <p>
+              Investir em presença digital, especializar-se em nichos
+              específicos e criar programas de fidelidade.
+            </p>
+          </div>
+
+          <div class="highlight-box">
+            <h4>Para Médios e Grandes:</h4>
+            <p>
+              Expandir através de franquias, investir em tecnologia e
+              desenvolver marca forte regionalmente.
+            </p>
+          </div>
+
+          <div class="highlight-box">
+            <h4>Para Novos Entrantes:</h4>
+            <p>
+              Focar no interior, estudar modelos de negócio inovadores e
+              parcerias estratégicas.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 9: Slide Final -->
+      <div class="slide">
+        <div class="slide-header">
+          <div>
+            <div class="bboss-logo">
+              <span class="logo-text">B-BOSS CLUB</span>
+            </div>
+            <h2>Obrigado!</h2>
+          </div>
+        </div>
+        <div class="slide-content">
+          <div style="text-align: center; margin-bottom: var(--space-32)">
+            <p
+              style="
+                font-size: var(--font-size-xl);
+                color: var(--color-text-secondary);
+              "
+            >
+              Esperamos que esta análise tenha sido útil para compreender o
+              mercado de barbearias no Brasil.
+            </p>
+          </div>
+
+          <div class="contact-info">
+            <div class="bboss-final-logo">
+              <div class="logo-gorilla">
+                <img
+                  src="./logo-bboss-simple-small.png"
+                  alt="B-Boss Logo"
+                  style="width: 10%; height: 10%"
+                />
+              </div>
+              <h2>B-BOSS CLUB</h2>
+            </div>
+            <p
+              style="color: var(--bboss-text-gray); margin-top: var(--space-16)"
+            >
+              Transformando o mercado de barbearias no Brasil
+            </p>
+
+            <div class="contact-details">
+              <p><strong>Email:</strong> contato@bboss-club.com.br</p>
+              <p><strong>Site:</strong> www.bboss-club.com.br</p>
+            </div>
+          </div>
+
+          <div class="highlight-box" style="margin-top: var(--space-24)">
+            <h3>📈 Próximos Passos</h3>
+            <ul class="bullet-list">
+              <li>Acompanhe nossas atualizações trimestrais do setor</li>
+              <li>Participe de nossos webinars sobre tendências do mercado</li>
+              <li>Solicite análises personalizadas para sua região</li>
+              <li>
+                Conecte-se conosco nas redes sociais para insights diários
+              </li>
+            </ul>
+          </div>
+
+          <div
+            style="
+              text-align: center;
+              margin-top: var(--space-32);
+              color: var(--color-text-secondary);
+            "
+          >
+            <p>
+              💈
+              <em
+                >"O sucesso no mercado de barbearias está na combinação de
+                tradição e inovação"</em
+              >
+              💈
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+      <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">
+        ← Anterior
+      </button>
+      <span class="slide-counter" id="slideCounter">1 / 9</span>
+      <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">
+        Próximo →
+      </button>
+    </div>
+
+    <script>
+      let currentSlide = 0;
+      const slides = document.querySelectorAll(".slide");
+      const totalSlides = slides.length;
+
+      function showSlide(n) {
+        slides[currentSlide].classList.remove("active");
+        currentSlide = (n + totalSlides) % totalSlides;
+        slides[currentSlide].classList.add("active");
+
+        // Update counter
+        document.getElementById("slideCounter").textContent = `${
+          currentSlide + 1
+        } / ${totalSlides}`;
+
+        // Update navigation buttons
+        document.getElementById("prevBtn").disabled = currentSlide === 0;
+        document.getElementById("nextBtn").disabled =
+          currentSlide === totalSlides - 1;
+      }
+
+      function changeSlide(direction) {
+        showSlide(currentSlide + direction);
+      }
+
+      // Keyboard navigation
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") {
+          changeSlide(-1);
+        } else if (e.key === "ArrowRight") {
+          changeSlide(1);
+        }
+      });
+
+      // Initialize
+      showSlide(0);
+
+      // Touch navigation for mobile
+      let startX = 0;
+      let endX = 0;
+
+      document.addEventListener("touchstart", function (e) {
+        startX = e.touches[0].clientX;
+      });
+
+      document.addEventListener("touchend", function (e) {
+        endX = e.changedTouches[0].clientX;
+        const diff = startX - endX;
+
+        if (Math.abs(diff) > 50) {
+          // Minimum swipe distance
+          if (diff > 0) {
+            changeSlide(1); // Swipe left - next slide
+          } else {
+            changeSlide(-1); // Swipe right - previous slide
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
